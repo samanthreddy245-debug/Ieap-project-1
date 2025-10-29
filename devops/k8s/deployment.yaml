@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ieap-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ieap-backend
+  template:
+    metadata:
+      labels:
+        app: ieap-backend
+    spec:
+      containers:
+        - name: backend
+          image: ieap-backend:latest
+          ports:
+            - containerPort: 5000
